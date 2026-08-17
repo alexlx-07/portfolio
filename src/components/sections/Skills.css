@@ -1,0 +1,271 @@
+.skills-section {
+  position: relative;
+  overflow: hidden;
+  padding-top: 120px;
+  padding-bottom: 120px;
+  background:
+    radial-gradient(
+      circle at 50% 55%,
+      rgba(32, 183, 164, 0.12),
+      transparent 42%
+    ),
+    #071310;
+}
+
+.infinity-skill-stage {
+  position: relative;
+  width: min(1120px, 100%);
+  min-height: 540px;
+  margin: 20px auto 35px;
+  isolation: isolate;
+}
+
+.skills-infinity-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.infinity-rail,
+.infinity-flow {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.infinity-rail {
+  stroke: rgba(126, 255, 228, 0.14);
+  stroke-width: 8;
+}
+
+.infinity-flow {
+  stroke: url("#skillInfinityGradient");
+  stroke-width: 2.5;
+  stroke-dasharray: 9 13;
+  filter: drop-shadow(0 0 8px #2dd8ba);
+}
+
+/* Base moving card */
+.infinity-skill-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 4;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: var(--skill-card-size);
+  height: var(--skill-card-size);
+  padding: 10px;
+  gap: 5px;
+
+  color: #e7f2ef;
+  background: rgba(11, 27, 24, 0.96);
+  border: 1px solid rgba(141, 255, 232, 0.22);
+  border-radius: 22px;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.55);
+
+  will-change: transform;
+  transform-origin: center;
+  cursor: default;
+}
+
+.infinity-skill-card:hover {
+  z-index: 10;
+  border-color: #56e8ce;
+  box-shadow:
+    0 16px 42px rgba(0, 0, 0, 0.7),
+    0 0 25px rgba(43, 208, 179, 0.3);
+}
+
+.infinity-skill-card img {
+  width: var(--skill-icon-size);
+  height: var(--skill-icon-size);
+  object-fit: contain;
+  user-select: none;
+  filter: drop-shadow(0 7px 8px rgba(0, 0, 0, 0.5));
+}
+
+.infinity-skill-card strong {
+  max-width: 100%;
+  overflow: hidden;
+  color: #e2efec;
+  font-size: var(--skill-name-size);
+  line-height: 1;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.infinity-skill-card small {
+  color: #47d9c0;
+  font-size: var(--skill-group-size);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.skill-number {
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  color: #ff806c;
+  font-size: 6px;
+  letter-spacing: 0.12em;
+}
+
+/* 1–6 skills */
+.skill-density-large {
+  --skill-card-size: 104px;
+  --skill-icon-size: 36px;
+  --skill-name-size: 11px;
+  --skill-group-size: 6px;
+}
+
+/* 7–10 skills */
+.skill-density-medium {
+  --skill-card-size: 88px;
+  --skill-icon-size: 29px;
+  --skill-name-size: 9px;
+  --skill-group-size: 6px;
+}
+
+/* More than 10 skills */
+.skill-density-small {
+  --skill-card-size: 74px;
+  --skill-icon-size: 24px;
+  --skill-name-size: 8px;
+  --skill-group-size: 5px;
+}
+
+.skill-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  border: 1px solid rgba(156, 255, 240, 0.12);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.skill-summary span {
+  padding: 17px;
+  color: #8ea19c;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+  border-right: 1px solid rgba(156, 255, 240, 0.12);
+}
+
+.skill-summary span:last-child {
+  border-right: 0;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .infinity-skill-stage {
+    min-height: 450px;
+  }
+
+  .skill-density-large {
+    --skill-card-size: 88px;
+    --skill-icon-size: 30px;
+  }
+
+  .skill-density-medium {
+    --skill-card-size: 72px;
+    --skill-icon-size: 24px;
+    --skill-name-size: 8px;
+  }
+
+  .skill-density-small {
+    --skill-card-size: 62px;
+    --skill-icon-size: 20px;
+    --skill-name-size: 7px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .skills-section {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .infinity-skill-stage {
+    width: 112%;
+    min-height: 350px;
+    margin-left: -6%;
+  }
+
+  .infinity-rail {
+    stroke-width: 11;
+  }
+
+  .skill-density-large,
+  .skill-density-medium,
+  .skill-density-small {
+    --skill-card-size: 55px;
+    --skill-icon-size: 19px;
+    --skill-name-size: 6px;
+    --skill-group-size: 0;
+  }
+
+  .infinity-skill-card {
+    padding: 5px;
+    gap: 3px;
+    border-radius: 14px;
+  }
+
+  .infinity-skill-card small,
+  .skill-number {
+    display: none;
+  }
+
+  .skill-summary {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .skill-summary span:nth-child(2) {
+    border-right: 0;
+  }
+
+  .skill-summary span {
+    border-bottom: 1px solid rgba(156, 255, 240, 0.12);
+  }
+}
+
+/* Very small mobile */
+@media (max-width: 390px) {
+  .infinity-skill-stage {
+    min-height: 300px;
+  }
+
+  .skill-density-large,
+  .skill-density-medium,
+  .skill-density-small {
+    --skill-card-size: 48px;
+    --skill-icon-size: 17px;
+    --skill-name-size: 5.5px;
+  }
+
+  .skill-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .skill-summary span {
+    border-right: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .infinity-flow {
+    stroke-dasharray: none;
+  }
+}

@@ -1,0 +1,2 @@
+.section-head em{font-style:normal}.section-label{text-transform:uppercase}.section-head p{margin-bottom:0}
+@media(max-width:650px){.section-head{gap:15px}.section-head h2{font-size:clamp(2.8rem,14vw,4.5rem)}}

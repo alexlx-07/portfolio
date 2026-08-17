@@ -1,0 +1,171 @@
+.projects {
+  position: relative;
+  scroll-margin-top: 80px;
+  overflow: hidden;
+}
+
+.projects-heading {
+  position: relative;
+  z-index: 2;
+}
+
+.project-list {
+  width: 100%;
+}
+
+.project-story {
+  position: relative;
+  width: 100%;
+}
+
+.project-story-copy {
+  position: relative;
+  z-index: 5;
+  min-width: 0;
+}
+
+.project-count {
+  display: block;
+}
+
+.project-kind {
+  display: block;
+  text-transform: uppercase;
+}
+
+.project-story-copy h3 {
+  text-wrap: balance;
+}
+
+.project-story-copy p {
+  max-width: 470px;
+  text-wrap: pretty;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.project-story-copy > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.project-story-copy > a:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+}
+
+.device-stage {
+  position: relative;
+  isolation: isolate;
+}
+
+.device-screen {
+  position: absolute;
+  overflow: hidden;
+}
+
+.device-screen img {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  user-select: none;
+  transition: transform 3.5s ease;
+}
+
+.device-laptop .device-screen img {
+  object-position: top center;
+}
+
+.device-tablet .device-screen img {
+  object-position: top center;
+}
+
+.device-phone .device-screen img {
+  object-position: top center;
+}
+
+.device:hover .device-screen img {
+  transform: scale(1.02);
+}
+
+.screen-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+@media (max-width: 1100px) {
+  .project-story-copy {
+    width: 100%;
+    max-width: 720px;
+  }
+
+  .device-stage {
+    width: 100%;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .project-story-copy p {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .project-count {
+    margin-bottom: 24px;
+  }
+
+  .project-tags {
+    gap: 6px;
+  }
+
+  .device-screen img {
+    transition-duration: 2.5s;
+  }
+}
+
+@media (max-width: 480px) {
+  .project-story-copy > a {
+    width: 100%;
+  }
+}
+
+@media (hover: none) {
+  .device:hover .device-screen img {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-story-copy,
+  .device-laptop,
+  .device-tablet,
+  .device-phone {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .device-screen img {
+    transition: none;
+  }
+
+  .device:hover .device-screen img {
+    transform: none;
+  }
+}

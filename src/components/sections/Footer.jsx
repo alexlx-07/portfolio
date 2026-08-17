@@ -1,0 +1,1 @@
+import "./Footer.css";export default function Footer(){return <footer><div><span>LET&apos;S WORK TOGETHER</span><h2>Have a project?<br/><em>Let&apos;s build it.</em></h2></div><a className="footer-cta" href="mailto:hello@example.com">Start a conversation ↗</a><p>Alex · Full Stack Developer <span>© 2026</span></p></footer>}

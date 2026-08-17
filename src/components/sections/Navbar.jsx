@@ -1,0 +1,2 @@
+import "./Navbar.css";
+export default function Navbar(){return <nav className="nav"><a className="brand" href="#home">Alex<span>.</span></a><div className="nav-links"><a className="active" href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div><div className="nav-actions"><span className="available"><i/>Available</span><a className="outline-btn" href="https://github.com/alexlx-07">GitHub ↗</a><a className="solid-btn" href="#contact">Hire Me</a></div></nav>}
